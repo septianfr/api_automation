@@ -21,18 +21,11 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Use Gradle 7.4
-        run: |
-          wget https://services.gradle.org/distributions/gradle-7.4-bin.zip
-          unzip gradle-7.4-bin.zip
-          export PATH=$PWD/gradle-7.4/bin:$PATH
-          gradle -v
-
       - name: Set up Gradle
         run: chmod +x gradlew
 
       - name: Run tests with Gradle
-        run: ./gradlew test
+        run: ./gradlew test --no-configuration-cache
 
       - name: Archive test result
         uses: actions/upload-artifact@v4.6.2
