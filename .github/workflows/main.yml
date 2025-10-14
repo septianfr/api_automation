@@ -28,8 +28,8 @@ jobs:
         run: ./gradlew test
 
       - name: Archive test result
+        uses: actions/upload-artifact@v4.6.2
         if: always()
-        uses: actions/upload-artifact@v3
         with:
           name: Test Report
           path: app/reports
