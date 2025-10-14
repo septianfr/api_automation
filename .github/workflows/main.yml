@@ -32,4 +32,4 @@ jobs:
         if: always()
         with:
           name: Test Report
-          path: build/test-results/test/
+          path: build/reports/tests/test/
